@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c1512">
+<title>إحصائيات حَرْفٌ بِحَسَنَةٍ</title>
+<style>
+  :root{--gold:#c8a45c;--cream:#f8f1df}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 600px at 50% -10%, rgba(29,101,34,.35) 0%, rgba(5,8,7,0) 60%),
+               linear-gradient(180deg,#0c1512 0%,#050807 100%);
+    min-height:100vh;color:var(--cream);
+    font-family:"Noto Naskh Arabic","Traditional Arabic","Droid Arabic Naskh",serif;
+    display:flex;align-items:center;justify-content:center;padding:26px 18px;
+  }
+  .box{width:100%;max-width:430px;text-align:center}
+  h1{font-size:21px;font-weight:700;margin:0 0 2px}
+  .sub{font-size:13px;opacity:.6;margin:0 0 24px}
+  .card{
+    border:1.4px solid var(--gold);border-radius:18px;
+    background:linear-gradient(180deg,rgba(29,101,34,.32) 0%,rgba(8,18,12,.78) 100%);
+    box-shadow:0 0 0 4px rgba(200,164,92,.07) inset;
+    padding:22px 18px;margin-bottom:14px;
+  }
+  .lbl{font-size:14px;opacity:.82;margin:0 0 8px}
+  .num{
+    font-size:46px;line-height:1.1;font-weight:700;color:var(--gold);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-variant-numeric:tabular-nums;
+  }
+  .note{font-size:12.5px;opacity:.5;margin-top:18px;line-height:1.8}
+  .btn{
+    display:inline-block;margin-top:20px;padding:10px 20px;border-radius:12px;
+    border:1.2px solid var(--gold);color:var(--cream);text-decoration:none;font-size:14px;
+    background:rgba(200,164,92,.10);
+  }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>حَرْفٌ بِحَسَنَةٍ</h1>
+  <p class="sub">العدّاد الثابت</p>
+
+  <div class="card"><p class="lbl">عدد التحميلات</p><div class="num" id="dl">…</div></div>
+  <div class="card"><p class="lbl">عدد الزيارات</p><div class="num" id="vis">…</div></div>
+
+  <p class="note">الأرقام دي بتزيد بس ومش بتتصفّر. لو ظهرت «—» يبقى مفيش نت لحظة الفتح، اعمل تحديث للصفحة.</p>
+  <a class="btn" href="./">الموقع</a>
+</div>
+<script>
+(function(){
+  var NS='https://abacus.jasoncameron.dev/get/harf-behasana/';
+  function get(key, el){
+    fetch(NS+key,{cache:'no-store'})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){
+        el.textContent = (j && typeof j.value === 'number') ? j.value.toLocaleString('en-US') : '0';
+      })
+      .catch(function(){ el.textContent = '—'; });
+  }
+  get('apkdownloads', document.getElementById('dl'));
+  get('visits', document.getElementById('vis'));
+})();
+</script>
+</body>
+</html>
